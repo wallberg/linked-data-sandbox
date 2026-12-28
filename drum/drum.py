@@ -36,21 +36,20 @@ for n, record in enumerate(client.listRecords(metadataPrefix="qdc")):
     # print(f"Datestamp: {header.datestamp()}")
     # print(f"Sets: {header.setSpec()}")
 
-    if metadata is not None:
-        if (element := metadata.getField("element")) is not None:
-            # Get the qdc:qualifieddc element
-            qdc = element.find("{http://dspace.org/qualifieddc/}qualifieddc")
+    if metadata is not None and (element := metadata.getField("element")):
+        # Get the qdc:qualifieddc element
+        qdc = element.find("{http://dspace.org/qualifieddc/}qualifieddc")
 
-            # Add an rdf:about attribute
-            qdc.set(
-                "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}about",
-                header.identifier(),
-            )
+        # Add an rdf:about attribute
+        qdc.set(
+            "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}about",
+            header.identifier(),
+        )
 
-            qdc_bytes = etree.tostring(qdc, encoding="utf-8", method="xml")
-            # print(qdc_string.decode('utf-8'))
+        qdc_bytes = etree.tostring(qdc, encoding="utf-8", method="xml")
+        # print(qdc_string.decode('utf-8'))
 
-            g.parse(source=qdc_bytes, format="xml")
+        g.parse(source=qdc_bytes, format="xml")
 
     if n % 1000 == 0:
         print(f"--- Record {n} ---")

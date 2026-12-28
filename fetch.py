@@ -18,12 +18,10 @@ for graph in config.config["graphs"]:
 
 # Set of subject base patterns we are willing to follow from
 # discovered objects
-follows = set(
-    [
-        # "https://fcrepo.lib.umd.edu/fcrepo/",
-        URIRef("http://vocab.lib.umd.edu/"),
-    ]
-)
+follows = {
+    # "https://fcrepo.lib.umd.edu/fcrepo/",
+    URIRef("http://vocab.lib.umd.edu/"),
+}
 
 store_db = config.config["store_db"]
 
@@ -35,12 +33,10 @@ ds.open(dbpath, create=True)
 print(f"Triples at start: {len(ds)}")
 
 # Document sources we have already fetched
-sources = set(
-    [
-        subject.defrag() if isinstance(subject, URIRef) else subject
-        for subject in ds.subjects(None, None, True)
-    ]
-)
+sources = {
+    subject.defrag() if isinstance(subject, URIRef) else subject
+    for subject in ds.subjects(None, None, True)
+}
 
 i = 0
 while i < len(subjects):
