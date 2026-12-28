@@ -88,8 +88,9 @@ for orcid_id, n in zip(orcid_ids, range(len(orcid_ids))):
 
             ds.serialize(destination=cache_file, format="trig")
 
-        except Exception as e:
-            print(f"Error serializing ORCID iD {orcid_id}: {e}")
+        # Any failure (network, parse, serialize) should skip this iD, not stop the harvest
+        except Exception as e:  # noqa: BLE001
+            print(f"Error processing ORCID iD {orcid_id}: {e}")
 
             # Remove the malformed cache file if it exists
             cache_file.unlink(missing_ok=True)
