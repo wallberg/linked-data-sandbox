@@ -1,18 +1,15 @@
 #!/usr/bin/env python3
 
-from oaipmh.client import Client
-from oaipmh.common import Metadata, Header
-from oaipmh.metadata import MetadataRegistry
-
-from lxml import etree
-
 from pathlib import Path
 
-from rdflib import Dataset, Namespace
-from rdflib.namespace import RDF
-from rdflib.term import URIRef, BNode
+from lxml import etree
+from oaipmh.client import Client
+from oaipmh.common import Header, Metadata
+from oaipmh.metadata import MetadataRegistry
+from rdflib import Dataset
 
-class ElementMetadataReader(object):
+
+class ElementMetadataReader:
     """A "return the entire element" implementation of a reader.
     """
 

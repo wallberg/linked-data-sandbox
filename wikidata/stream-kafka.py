@@ -1,6 +1,6 @@
-import requests
 import json
 
+import requests
 from kafka import KafkaProducer
 
 url = "https://stream.wikimedia.org/v2/stream/recentchange"

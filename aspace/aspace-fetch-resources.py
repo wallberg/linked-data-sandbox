@@ -3,12 +3,11 @@
 
 from pathlib import Path
 
-from rdflib import Dataset, Namespace
-from rdflib.namespace import RDF
-from rdflib.term import URIRef, BNode
-
 import requests
 import xmltodict
+from rdflib import Dataset, Namespace
+from rdflib.namespace import RDF
+from rdflib.term import BNode, URIRef
 
 SCHEMA = Namespace("http://schema.org/")
 ASPACE = Namespace("https://archives.lib.umd.edu/")

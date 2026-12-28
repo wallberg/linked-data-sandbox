@@ -2,22 +2,15 @@
 
 import os
 import sys
-
 from pathlib import Path
-
 from pprint import pprint
 
-from rdflib import Dataset, Namespace, XSD
-from rdflib.namespace import RDF
-from rdflib.term import URIRef, BNode, Literal
-
+from asnake import logging
 from asnake.aspace import ASpace
-import asnake.logging as logging
-
 from dotenv import load_dotenv
-
-import requests
-import xmltodict
+from rdflib import XSD, Dataset, Namespace
+from rdflib.namespace import RDF
+from rdflib.term import Literal, URIRef
 
 # Add any environment variables from .env
 load_dotenv('../.env')

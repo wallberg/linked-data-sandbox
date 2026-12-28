@@ -1,5 +1,6 @@
-import requests
 import json
+
+import requests
 
 url = "https://stream.wikimedia.org/v2/stream/recentchange"
 

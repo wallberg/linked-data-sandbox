@@ -1,8 +1,7 @@
 from pathlib import Path
 
-from rdflib import Dataset
-
 import requests
+from rdflib import Dataset
 
 CACHE_DIR = Path.home() / "git" / "linked-data-sandbox" / ".cache" / "orcid"
 

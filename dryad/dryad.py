@@ -1,7 +1,5 @@
 import json
 from pathlib import Path
-import argparse
-import time
 
 import requests
 from rdflib import Dataset, Namespace

@@ -1,10 +1,7 @@
 from pathlib import Path
 
-from rdflib import Dataset, Namespace
-from rdflib.namespace import RDF
-from rdflib.term import URIRef, BNode
-
 import requests
+from rdflib import Dataset, Namespace
 
 
 def query_wikidata(sparql_query):

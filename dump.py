@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 
-from rdflib import plugin, Dataset
-from rdflib.term import URIRef
+from rdflib import Dataset, plugin
 from rdflib.store import Store
+from rdflib.term import URIRef
 
 from config import Config
 
