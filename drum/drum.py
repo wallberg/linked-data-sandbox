@@ -36,7 +36,7 @@ for n, record in enumerate(client.listRecords(metadataPrefix="qdc")):
     # print(f"Datestamp: {header.datestamp()}")
     # print(f"Sets: {header.setSpec()}")
 
-    if metadata is not None and (element := metadata.getField("element")):
+    if metadata is not None and (element := metadata.getField("element")) is not None:
         # Get the qdc:qualifieddc element
         qdc = element.find("{http://dspace.org/qualifieddc/}qualifieddc")
 

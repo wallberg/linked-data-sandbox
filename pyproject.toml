@@ -7,12 +7,13 @@ requires-python = ">=3.11"
 dependencies = [
     "archivessnake>=0.10.1",
     "kafka-python>=2.2.15",
-    "lxml>=4.9.4",
+    "lxml>=4.9.4,<5",
     "pyoai>=2.5.0",
     "python-dotenv>=1.0.1",
     "pyyaml>=6.0.2",
     "rdflib>=7.5.0",
     "requests>=2.32.5",
+    "setuptools>=78.1.1,<81",
     "xmltodict>=0.14.2",
 ]
 
