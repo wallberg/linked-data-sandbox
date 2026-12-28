@@ -13,17 +13,21 @@ from rdflib.namespace import RDF
 from rdflib.term import Literal, URIRef
 
 # Add any environment variables from .env
-load_dotenv('../.env')
+load_dotenv("../.env")
 
 # Get environment variables
 env = {}
-for key in ('ASPACE_API_URL', 'ASPACE_API_USERNAME',
-            'ASPACE_API_PASSWORD', 'ASPACE_PUBLIC_URL'):
+for key in (
+    "ASPACE_API_URL",
+    "ASPACE_API_USERNAME",
+    "ASPACE_API_PASSWORD",
+    "ASPACE_PUBLIC_URL",
+):
     env[key] = os.environ.get(key)
     if env[key] is None:
-        raise RuntimeError(f'Must provide environment variable: {key}')
+        raise RuntimeError(f"Must provide environment variable: {key}")
 
-debug=False
+debug = False
 
 SCHEMA = Namespace("http://schema.org/")
 ASPACE = Namespace("https://archives.lib.umd.edu/")
@@ -36,10 +40,10 @@ g = ds.graph(ASPACE)
 
 # Setup the ArchivesSnake library
 config = {
-    'baseurl': env['ASPACE_API_URL'],
-    'username': env['ASPACE_API_USERNAME'],
-    'password': env['ASPACE_API_PASSWORD'],
-    'default_config': 'INFO_TO_STDERR',
+    "baseurl": env["ASPACE_API_URL"],
+    "username": env["ASPACE_API_USERNAME"],
+    "password": env["ASPACE_API_PASSWORD"],
+    "default_config": "INFO_TO_STDERR",
 }
 
 logger = logging.get_logger("sitemap")
@@ -48,7 +52,7 @@ if debug:
 else:
     logging.setup_logging(stream=sys.stderr, level="INFO")
 
-logger.debug(f'config={config}')
+logger.debug(f"config={config}")
 
 logger.info("Begin generating sitemap.xml")
 
@@ -61,14 +65,12 @@ aspace.authorize()
 # for repo in [aspace.repositories(2)]:
 for repo in aspace.repositories:
     if repo.publish:
-
         repo_uri = URIRef(ASPACE + repo.uri)
 
         # Iterate over published digital objects
         # for do in [repo.digital_objects(10000)]:
         for do in repo.digital_objects:
             if do.publish:
-
                 object_uri = URIRef(ASPACE + do.uri)
 
                 logger.info(f"{object_uri=}")
@@ -81,18 +83,34 @@ for repo in aspace.repositories:
 
                 g.add((object_uri, URIRef(SCHEMA + "holdingArchive"), repo_uri))
                 g.add((object_uri, URIRef(SCHEMA + "name"), Literal(do.title)))
-                g.add((object_uri, URIRef(SCHEMA + "dateCreated"),
-                    Literal(do.create_time, datatype=XSD.dateTime)))
+                g.add(
+                    (
+                        object_uri,
+                        URIRef(SCHEMA + "dateCreated"),
+                        Literal(do.create_time, datatype=XSD.dateTime),
+                    )
+                )
 
                 for collection in do.collection:
-                    g.add((object_uri, URIRef(SCHEMA + "isPartOf"), URIRef(ASPACE + collection.ref)))
+                    g.add(
+                        (
+                            object_uri,
+                            URIRef(SCHEMA + "isPartOf"),
+                            URIRef(ASPACE + collection.ref),
+                        )
+                    )
 
                 # Get most recent file_version
                 file_versions = list(do.file_versions)
                 if len(file_versions) > 0:
                     file_version = file_versions[0]
-                    g.add((object_uri, URIRef(SCHEMA + "dateModified"),
-                        Literal(file_version.user_mtime, datatype=XSD.dateTime)))
+                    g.add(
+                        (
+                            object_uri,
+                            URIRef(SCHEMA + "dateModified"),
+                            Literal(file_version.user_mtime, datatype=XSD.dateTime),
+                        )
+                    )
 
                     uris = []
                     if "file_uri" in dir(file_version):
@@ -102,10 +120,22 @@ for repo in aspace.repositories:
 
                     for uri in uris:
                         if "iiif.lib.umd.edu" in uri:
-                            g.add((object_uri, URIRef(SCHEMA + "thumbnailUrl"), Literal(uri)))
+                            g.add(
+                                (
+                                    object_uri,
+                                    URIRef(SCHEMA + "thumbnailUrl"),
+                                    Literal(uri),
+                                )
+                            )
                         else:
                             if "hdl.handle.net" in uri:
-                                g.add((object_uri, URIRef(SCHEMA + "sameAs"), Literal(uri)))
+                                g.add(
+                                    (
+                                        object_uri,
+                                        URIRef(SCHEMA + "sameAs"),
+                                        Literal(uri),
+                                    )
+                                )
                             g.add((object_uri, URIRef(SCHEMA + "url"), Literal(uri)))
 
                 # creator?

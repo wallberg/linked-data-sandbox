@@ -17,7 +17,7 @@ FEDORA = Namespace("http://fedora.info/definitions/v4/repository#")
 BIBO = Namespace("http://purl.org/ontology/bibo/")
 
 # Create a Graph
-g = Dataset('BerkeleyDB')
+g = Dataset("BerkeleyDB")
 g.open("storedb")
 
 # Print out the combined Graph in the RDF Turtle format

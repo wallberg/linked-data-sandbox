@@ -6,12 +6,8 @@ from rdflib import Dataset, Namespace
 
 def query_wikidata(sparql_query):
     url = "https://query.wikidata.org/sparql"
-    headers = {
-        "Accept": "application/sparql-results+json"
-    }
-    params = {
-        "query": sparql_query
-    }
+    headers = {"Accept": "application/sparql-results+json"}
+    params = {"query": sparql_query}
 
     response = requests.get(url, headers=headers, params=params)
     response.raise_for_status()
@@ -43,9 +39,9 @@ ds.bind("aspace", ASPACE)
 
 g = ds.graph("https://www.wikidata.org/")
 
-for binding in results['results']['bindings']:
-    item = binding.get('item', {}).get('value', '')
-    entity = item.split('/')[-1]  # Extract entity ID from URL
+for binding in results["results"]["bindings"]:
+    item = binding.get("item", {}).get("value", "")
+    entity = item.split("/")[-1]  # Extract entity ID from URL
     ttl_url = f"https://www.wikidata.org/wiki/Special:EntityData/{entity}.ttl"
     print(ttl_url)
     g.parse(source=ttl_url, format="turtle")

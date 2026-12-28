@@ -10,26 +10,25 @@ from rdflib import Dataset
 
 
 class ElementMetadataReader:
-    """A "return the entire element" implementation of a reader.
-    """
+    """A "return the entire element" implementation of a reader."""
 
     def __call__(self, element):
         map = {}
-        map['element'] = element
+        map["element"] = element
         return Metadata(element, map)
 
-ENDPOINT = 'https://api.drum.lib.umd.edu/server/oai/request'
+
+ENDPOINT = "https://api.drum.lib.umd.edu/server/oai/request"
 
 ds = Dataset()
 
 g = ds.graph("https://drum.lib.umd.edu/")
 
 registry = MetadataRegistry()
-registry.registerReader('qdc', ElementMetadataReader())
+registry.registerReader("qdc", ElementMetadataReader())
 
 client = Client(ENDPOINT, registry)
-for n, record in enumerate(client.listRecords(metadataPrefix='qdc')):
-
+for n, record in enumerate(client.listRecords(metadataPrefix="qdc")):
     header: Header = record[0]
     metadata: Metadata = record[1]
 
@@ -38,14 +37,17 @@ for n, record in enumerate(client.listRecords(metadataPrefix='qdc')):
     # print(f"Sets: {header.setSpec()}")
 
     if metadata is not None:
-        if (element := metadata.getField('element')) is not None:
+        if (element := metadata.getField("element")) is not None:
             # Get the qdc:qualifieddc element
             qdc = element.find("{http://dspace.org/qualifieddc/}qualifieddc")
 
             # Add an rdf:about attribute
-            qdc.set("{http://www.w3.org/1999/02/22-rdf-syntax-ns#}about", header.identifier())
+            qdc.set(
+                "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}about",
+                header.identifier(),
+            )
 
-            qdc_bytes = etree.tostring(qdc,encoding='utf-8', method='xml')
+            qdc_bytes = etree.tostring(qdc, encoding="utf-8", method="xml")
             # print(qdc_string.decode('utf-8'))
 
             g.parse(source=qdc_bytes, format="xml")

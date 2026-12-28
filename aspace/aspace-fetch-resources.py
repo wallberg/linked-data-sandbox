@@ -22,8 +22,8 @@ g = ds.graph("https://archives.lib.umd.edu/")
 response = requests.get("https://archives.lib.umd.edu/sitemap.xml")
 data = xmltodict.parse(response.content)
 
-for url in data['urlset']['url']:
-    loc = url['loc']
+for url in data["urlset"]["url"]:
+    loc = url["loc"]
 
     if "/resources/" in loc:
         print(loc)
@@ -33,7 +33,6 @@ for url in data['urlset']['url']:
 
 # Cleanup duplicate schema:PostalAddress information, per repo
 for repo in g.subjects(RDF.type, URIRef(SCHEMA + "ArchiveOrganization")):
-
     first = True
     for address in g.objects(repo, URIRef(SCHEMA + "address")):
         if isinstance(address, BNode):

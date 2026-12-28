@@ -5,21 +5,17 @@ from rdflib import Dataset
 
 CACHE_DIR = Path.home() / "git" / "linked-data-sandbox" / ".cache" / "orcid"
 
+
 def query_orcid(query):
-    """ Query the ORCID public API and return a set of ORCID iDs matching the query.
-    """
+    """Query the ORCID public API and return a set of ORCID iDs matching the query."""
 
     # Maxima for the public API
     MAX_ROWS = 1000
     MAX_START = 10000
 
     url = "https://pub.orcid.org/v3.0/search"
-    headers = {
-        "Content-type": "application/vnd.orcid+json"
-    }
-    params = {
-        "q": query
-    }
+    headers = {"Content-type": "application/vnd.orcid+json"}
+    params = {"q": query}
 
     orcid_ids = set()
 
@@ -27,18 +23,18 @@ def query_orcid(query):
     start = 0
 
     while start < MAX_START:
-        params['rows'] = rows
-        params['start'] = start
+        params["rows"] = rows
+        params["start"] = start
 
         response = requests.get(url, headers=headers, params=params)
         response.raise_for_status()
 
         results = response.json()
 
-        count = int(results['num-found'])
+        count = int(results["num-found"])
 
-        for item in results.get('result', []):
-            orcid_id = item.get('orcid-identifier', {}).get('uri', '')
+        for item in results.get("result", []):
+            orcid_id = item.get("orcid-identifier", {}).get("uri", "")
             if orcid_id:
                 orcid_ids.add(orcid_id)
 
@@ -50,12 +46,13 @@ def query_orcid(query):
 
     return orcid_ids
 
+
 # https://info.orcid.org/ufaqs/how-do-i-find-orcid-record-holders-at-my-institution/
 # Accumulate ORCID iDs for UMD affiliates from different searches
 
 orcid_ids = set()
 for query in [
-    'email:*@umd.edu',
+    "email:*@umd.edu",
     'affiliation-org-name:("UMD" OR "University of Maryland, College Park" OR "UMCP")',
     'ror-org-id:"https://ror.org/047s2c258"',
     'grid-org-id:"grid.164295.d"',
@@ -102,7 +99,7 @@ for orcid_id, n in zip(orcid_ids, range(len(orcid_ids))):
             g.remove((s, p, o))
 
     if n % 99 == 0:
-        print(f"--- Completed {n+1} ORCID iDs ---")
+        print(f"--- Completed {n + 1} ORCID iDs ---")
 
 # Combine cached files into final dataset
 for cache_file in CACHE_DIR.glob("*.trig"):

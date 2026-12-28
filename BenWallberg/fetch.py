@@ -12,8 +12,7 @@ sources = [
 g = Graph()
 
 for format, source in sources:
-
-    print(f'Parsing {format=}, {source=}')
+    print(f"Parsing {format=}, {source=}")
     g.parse(format=format, source=source)
 
 # Print out the combined Graph in the RDF Turtle format
