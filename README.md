@@ -3,18 +3,16 @@ Sandbox for experimenting with Linked Data
 
 ## Set up the local Python environment
 
+The project is managed with [uv](https://docs.astral.sh/uv/). Create the
+virtual environment and install the dependencies:
+
 ```bash
-# Setup the Python version
-pyenv install --skip-existing $(cat .python-version)
+uv sync
+```
 
-# Setup the virtual environment
-python -m venv .venv --prompt ld-sandbox-py$(cat .python-version)
-source .venv/bin/activate
+Run scripts with `uv run`, for example:
 
-# Install Berkeley DB
-brew install berkeley-db@4
-BERKELEYDB_DIR=$(brew --prefix berkeley-db@4) pip install berkeleydb==18.1.8
-
-# Install the remaining dependencies
-pip install -r requirements.txt
+```bash
+cd drum
+uv run python drum.py
 ```

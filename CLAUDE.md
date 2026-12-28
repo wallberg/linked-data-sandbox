@@ -8,18 +8,15 @@ A sandbox of standalone Python scripts (rdflib-based) for harvesting Linked Data
 
 ## Environment setup
 
-Python version is pinned in `.python-version` (3.11). `berkeleydb` needs Berkeley DB from Homebrew and must be installed before the rest of the requirements:
+This is a uv project (non-package: `[tool.uv] package = false`). Direct dependencies are in `pyproject.toml`, exact pins in `uv.lock`, and the Python version in `.python-version` (3.11).
 
 ```bash
-pyenv install --skip-existing $(cat .python-version)
-python -m venv .venv --prompt ld-sandbox-py$(cat .python-version)
-source .venv/bin/activate
-brew install berkeley-db@4
-BERKELEYDB_DIR=$(brew --prefix berkeley-db@4) pip install berkeleydb==18.1.8
-pip install -r requirements.txt
+uv sync                          # create .venv and install deps
+uv add <pkg> / uv add --dev <pkg> # add a dependency
+cd drum && uv run python drum.py  # run a script
+uv run ruff check .               # lint (ruff is the only lint tool)
+uv run rdfpipe ...                # rdflib's CLI, used by aspace/fetch.sh
 ```
-
-`ruff` is in requirements and is the only lint tool: `ruff check .`
 
 ## Architecture
 
@@ -40,7 +37,7 @@ Each source directory has a harvester script that builds an rdflib `Dataset` wit
 
 ### Top-level persistent-store scripts
 
-`fetch.py`, `dump.py`, `export.py` and `config.py` are an earlier approach: `fetch.py` reads the seed IRIs and graph identifiers from `config.yaml`, parses them into a BerkeleyDB-backed `Dataset` at `./storedb`, and follows linked objects whose IRIs match the `follows` prefixes. `export.py` serializes that store to TriG. `dump.py` opens the store with the `LevelDB` plugin rather than BerkeleyDB, so it won't read what `fetch.py` writes.
+`fetch.py`, `dump.py`, `export.py` and `config.py` are an earlier approach: `fetch.py` reads the seed IRIs and graph identifiers from `config.yaml`, parses them into a BerkeleyDB-backed `Dataset` at `./storedb`, and follows linked objects whose IRIs match the `follows` prefixes. `export.py` serializes that store to TriG. `dump.py` opens the store with the `LevelDB` plugin rather than BerkeleyDB, so it won't read what `fetch.py` writes. The `berkeleydb` backend is deliberately not a dependency (it is being replaced), so these scripts won't run as-is.
 
 ## Notes
 
