@@ -74,7 +74,8 @@ for orcid_id, n in zip(orcid_ids, range(len(orcid_ids))):
     cache_file = CACHE_DIR / f"{orcid_id[18:]}.trig"
 
     if cache_file.exists():
-        print(f"Skipping cached ORCID iD: {orcid_id}")
+        pass
+        # print(f"Skipping cached ORCID iD: {orcid_id}")
 
     else:
         print(f"Downloading ORCID iD: {orcid_id}")
@@ -99,7 +100,7 @@ for orcid_id, n in zip(orcid_ids, range(len(orcid_ids))):
         for s, p, o in list(g):
             g.remove((s, p, o))
 
-    if n % 99 == 0:
+    if n + 1 % 100 == 0:
         print(f"--- Completed {n + 1} ORCID iDs ---")
 
 # Combine cached files into final dataset
