@@ -3,6 +3,8 @@ services:
     jena-fuseki:
       # Local build of https://github.com/stain/jena-docker
       image: jena-fuseki:latest
+      environment:
+        ADMIN_PASSWORD: admin
       volumes:
         - fuseki-data:/fuseki
       ports:
