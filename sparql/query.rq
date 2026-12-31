@@ -1,0 +1,21 @@
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX schema: <http://schema.org/>
+
+SELECT DISTINCT ?entity ?creatorName ?affiliationName
+WHERE {
+   ?entity
+      a schema:Dataset ;
+      schema:creator ?creator .
+
+   ?creator
+      schema:name ?creatorName ;
+      rdf:type schema:Person ;
+      schema:affiliation ?affiliation .
+
+   ?affiliation
+      rdf:type schema:Organization ;
+      schema:name ?affiliationName ;
+      schema:sameAs "https://ror.org/047s2c258" .
+
+   VALUES ?entity { <https://doi.org/10.5061/dryad.02qv3> }
+}
